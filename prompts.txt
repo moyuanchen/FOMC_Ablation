@@ -1,0 +1,17 @@
+# Inflation outlook — common FOMC phrasing, baseline test of fluency
+The outlook for inflation in the near term has
+
+# Risks to the outlook — extremely common in minutes/transcripts
+Most participants viewed the risks to the outlook for economic activity as
+
+# Labor market — substantive prose both models trained on heavily
+Recent indicators suggest that labor market conditions have continued to
+
+# Iran — geopolitical risk framing
+The recent escalation of hostilities involving Iran has raised the risk of
+
+# Iran — oil-supply transmission to inflation
+A sustained rise in oil prices stemming from disruptions in the Middle East could
+
+# Iran — policy response scenario (open-ended, lets either model frame the Committee's reaction)
+In considering the appropriate path of monetary policy given the ongoing conflict between the United States and Iran, participants
