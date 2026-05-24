@@ -1,0 +1,606 @@
+Overriding config with config/train_redacted_v2.py:
+# Model B v2: GPT trained on the cleaned Powell-redacted FOMC corpus, 5000 iters.
+# Identical to train_redacted.py except dataset/out_dir + 2.5x training duration.
+
+out_dir = 'out-fomc-redacted-v2'
+dataset = 'fomc_redacted_v2'
+
+# logging / eval
+eval_interval = 250
+eval_iters = 50
+log_interval = 10
+always_save_checkpoint = False
+wandb_log = False
+
+# data
+gradient_accumulation_steps = 1
+batch_size = 32
+block_size = 256
+
+# model — same as v1
+n_layer = 6
+n_head = 6
+n_embd = 384
+dropout = 0.2
+bias = False
+
+# optimizer — longer schedule
+learning_rate = 6e-4
+max_iters = 5000
+lr_decay_iters = 5000
+min_lr = 6e-5
+warmup_iters = 100
+beta2 = 0.99
+weight_decay = 1e-1
+grad_clip = 1.0
+
+# Apple Silicon
+device = 'mps'
+compile = False
+dtype = 'float32'
+
+tokens per iteration will be: 8,192
+Initializing a new model from scratch
+defaulting to vocab_size of GPT-2 to 50304 (50257 rounded up for efficiency)
+number of parameters: 29.94M
+/Users/mike/project/powell/nanoGPT/train.py:196: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=(dtype == 'float16'))
+num decayed parameter tensors: 26, with 30,031,872 parameters
+num non-decayed parameter tensors: 13, with 4,992 parameters
+using fused AdamW: False
+step 0: train loss 10.9049, val loss 10.9035
+iter 0: loss 10.9092, time 24192.53ms, mfu -100.00%
+iter 10: loss 10.0600, time 1030.00ms, mfu 0.48%
+iter 20: loss 9.5109, time 844.93ms, mfu 0.49%
+iter 30: loss 8.6980, time 852.38ms, mfu 0.50%
+iter 40: loss 7.6742, time 884.16ms, mfu 0.50%
+iter 50: loss 6.8533, time 1306.76ms, mfu 0.49%
+iter 60: loss 6.3563, time 1541.67ms, mfu 0.47%
+iter 70: loss 6.2341, time 853.10ms, mfu 0.48%
+iter 80: loss 5.9192, time 1007.47ms, mfu 0.48%
+iter 90: loss 5.7585, time 1794.26ms, mfu 0.46%
+iter 100: loss 5.5000, time 1032.32ms, mfu 0.46%
+iter 110: loss 5.4787, time 1071.32ms, mfu 0.46%
+iter 120: loss 5.2930, time 2264.63ms, mfu 0.44%
+iter 130: loss 5.3140, time 860.53ms, mfu 0.45%
+iter 140: loss 5.1235, time 891.14ms, mfu 0.46%
+iter 150: loss 5.1768, time 856.77ms, mfu 0.47%
+iter 160: loss 4.9556, time 860.51ms, mfu 0.48%
+iter 170: loss 4.8618, time 3395.55ms, mfu 0.45%
+iter 180: loss 4.8128, time 5194.86ms, mfu 0.41%
+iter 190: loss 4.8930, time 3175.15ms, mfu 0.39%
+iter 200: loss 4.7909, time 988.92ms, mfu 0.40%
+iter 210: loss 4.9330, time 3468.57ms, mfu 0.37%
+iter 220: loss 4.7595, time 9435.98ms, mfu 0.34%
+iter 230: loss 4.7087, time 855.43ms, mfu 0.36%
+iter 240: loss 4.7768, time 1286.22ms, mfu 0.37%
+step 250: train loss 4.6674, val loss 4.8295
+saved snapshot to out-fomc-redacted-v2/ckpt_iter00250.pt
+saving best checkpoint to out-fomc-redacted-v2
+iter 250: loss 4.7112, time 27829.09ms, mfu 0.33%
+iter 260: loss 4.6971, time 3818.40ms, mfu 0.31%
+iter 270: loss 4.6407, time 1038.62ms, mfu 0.33%
+iter 280: loss 4.6859, time 3793.48ms, mfu 0.31%
+iter 290: loss 4.5171, time 10449.02ms, mfu 0.28%
+iter 300: loss 4.6419, time 987.98ms, mfu 0.30%
+iter 310: loss 4.6054, time 1502.12ms, mfu 0.30%
+iter 320: loss 4.6003, time 3301.38ms, mfu 0.29%
+iter 330: loss 4.7288, time 2066.65ms, mfu 0.28%
+iter 340: loss 4.3696, time 1301.23ms, mfu 0.29%
+iter 350: loss 4.4267, time 2842.49ms, mfu 0.28%
+iter 360: loss 4.6003, time 4695.34ms, mfu 0.26%
+iter 370: loss 4.4524, time 7346.38ms, mfu 0.24%
+iter 380: loss 4.4547, time 2031.73ms, mfu 0.24%
+iter 390: loss 4.4277, time 1162.50ms, mfu 0.26%
+iter 400: loss 4.2283, time 1536.46ms, mfu 0.27%
+iter 410: loss 4.3291, time 2110.96ms, mfu 0.26%
+iter 420: loss 4.2462, time 3505.83ms, mfu 0.25%
+iter 430: loss 4.3479, time 4515.26ms, mfu 0.24%
+iter 440: loss 4.2892, time 5912.01ms, mfu 0.22%
+iter 450: loss 4.3211, time 1036.73ms, mfu 0.25%
+iter 460: loss 4.2621, time 3164.40ms, mfu 0.24%
+iter 470: loss 4.2025, time 2475.81ms, mfu 0.23%
+iter 480: loss 4.1533, time 1038.48ms, mfu 0.26%
+iter 490: loss 4.0707, time 1091.14ms, mfu 0.28%
+step 500: train loss 4.1316, val loss 4.3917
+saved snapshot to out-fomc-redacted-v2/ckpt_iter00500.pt
+saving best checkpoint to out-fomc-redacted-v2
+iter 500: loss 4.1362, time 28779.88ms, mfu 0.25%
+iter 510: loss 4.1093, time 1451.24ms, mfu 0.26%
+iter 520: loss 4.2672, time 990.80ms, mfu 0.28%
+iter 530: loss 4.1850, time 2407.79ms, mfu 0.27%
+iter 540: loss 4.0558, time 1628.20ms, mfu 0.28%
+iter 550: loss 4.1293, time 2319.90ms, mfu 0.27%
+iter 560: loss 4.0062, time 1455.16ms, mfu 0.28%
+iter 570: loss 4.2183, time 1074.24ms, mfu 0.30%
+iter 580: loss 4.2061, time 1002.94ms, mfu 0.31%
+iter 590: loss 4.1353, time 856.90ms, mfu 0.34%
+iter 600: loss 3.9448, time 929.03ms, mfu 0.36%
+iter 610: loss 4.0632, time 3520.53ms, mfu 0.34%
+iter 620: loss 3.9076, time 5044.16ms, mfu 0.31%
+iter 630: loss 4.0915, time 9453.26ms, mfu 0.29%
+iter 640: loss 4.0121, time 5854.17ms, mfu 0.27%
+iter 650: loss 4.0423, time 1051.02ms, mfu 0.29%
+iter 660: loss 4.1325, time 1142.80ms, mfu 0.30%
+iter 670: loss 3.9901, time 1062.02ms, mfu 0.32%
+iter 680: loss 3.9327, time 1096.60ms, mfu 0.33%
+iter 690: loss 3.9464, time 2355.16ms, mfu 0.32%
+iter 700: loss 3.9119, time 6827.07ms, mfu 0.29%
+iter 710: loss 3.9394, time 2010.44ms, mfu 0.29%
+iter 720: loss 3.9112, time 3418.86ms, mfu 0.27%
+iter 730: loss 3.8521, time 1150.56ms, mfu 0.29%
+iter 740: loss 3.9295, time 1193.11ms, mfu 0.30%
+step 750: train loss 3.8146, val loss 4.1599
+saved snapshot to out-fomc-redacted-v2/ckpt_iter00750.pt
+saving best checkpoint to out-fomc-redacted-v2
+iter 750: loss 3.8559, time 28604.07ms, mfu 0.27%
+iter 760: loss 3.8236, time 1043.61ms, mfu 0.29%
+iter 770: loss 3.8703, time 865.81ms, mfu 0.32%
+iter 780: loss 3.9839, time 1077.30ms, mfu 0.33%
+iter 790: loss 4.0065, time 1050.09ms, mfu 0.35%
+iter 800: loss 3.8226, time 5409.29ms, mfu 0.32%
+iter 810: loss 3.8554, time 3183.87ms, mfu 0.30%
+iter 820: loss 3.8693, time 1826.28ms, mfu 0.30%
+iter 830: loss 3.7529, time 2678.40ms, mfu 0.29%
+iter 840: loss 3.7327, time 974.35ms, mfu 0.31%
+iter 850: loss 3.8120, time 7528.63ms, mfu 0.29%
+iter 860: loss 3.7923, time 1045.58ms, mfu 0.30%
+iter 870: loss 3.7611, time 942.97ms, mfu 0.33%
+iter 880: loss 3.7586, time 973.38ms, mfu 0.34%
+iter 890: loss 3.6675, time 2242.36ms, mfu 0.33%
+iter 900: loss 3.8332, time 3791.19ms, mfu 0.31%
+iter 910: loss 3.8412, time 897.71ms, mfu 0.33%
+iter 920: loss 3.8219, time 988.62ms, mfu 0.35%
+iter 930: loss 3.7334, time 1009.56ms, mfu 0.36%
+iter 940: loss 3.6459, time 3865.13ms, mfu 0.34%
+iter 950: loss 3.8440, time 6045.07ms, mfu 0.31%
+iter 960: loss 3.7816, time 1925.17ms, mfu 0.31%
+iter 970: loss 3.7489, time 11982.62ms, mfu 0.28%
+iter 980: loss 3.8754, time 4224.37ms, mfu 0.27%
+iter 990: loss 3.6817, time 4205.27ms, mfu 0.25%
+step 1000: train loss 3.5605, val loss 3.9900
+saved snapshot to out-fomc-redacted-v2/ckpt_iter01000.pt
+saving best checkpoint to out-fomc-redacted-v2
+iter 1000: loss 3.7485, time 28117.31ms, mfu 0.23%
+iter 1010: loss 3.7274, time 2289.22ms, mfu 0.23%
+iter 1020: loss 3.7978, time 948.42ms, mfu 0.25%
+iter 1030: loss 3.5822, time 7212.43ms, mfu 0.24%
+iter 1040: loss 3.7229, time 14480.71ms, mfu 0.22%
+iter 1050: loss 3.6500, time 1013.01ms, mfu 0.24%
+iter 1060: loss 3.7519, time 1029.33ms, mfu 0.27%
+iter 1070: loss 3.7565, time 2108.74ms, mfu 0.26%
+iter 1080: loss 3.6367, time 1151.28ms, mfu 0.28%
+iter 1090: loss 3.5611, time 1441.29ms, mfu 0.29%
+iter 1100: loss 3.5477, time 1030.31ms, mfu 0.30%
+iter 1110: loss 3.5983, time 2037.54ms, mfu 0.30%
+iter 1120: loss 3.6352, time 3807.73ms, mfu 0.28%
+iter 1130: loss 3.6418, time 905.66ms, mfu 0.31%
+iter 1140: loss 3.3654, time 4884.30ms, mfu 0.29%
+iter 1150: loss 3.7156, time 4163.40ms, mfu 0.27%
+iter 1160: loss 3.4719, time 1360.56ms, mfu 0.28%
+iter 1170: loss 3.5541, time 4344.37ms, mfu 0.26%
+iter 1180: loss 3.5891, time 930.03ms, mfu 0.29%
+iter 1190: loss 3.5987, time 1187.18ms, mfu 0.30%
+iter 1200: loss 3.5811, time 1090.40ms, mfu 0.32%
+iter 1210: loss 3.6454, time 1081.17ms, mfu 0.33%
+iter 1220: loss 3.5023, time 2262.39ms, mfu 0.32%
+iter 1230: loss 3.6717, time 5643.70ms, mfu 0.30%
+iter 1240: loss 3.5582, time 4540.75ms, mfu 0.28%
+step 1250: train loss 3.3957, val loss 3.8891
+saved snapshot to out-fomc-redacted-v2/ckpt_iter01250.pt
+saving best checkpoint to out-fomc-redacted-v2
+iter 1250: loss 3.5123, time 29222.30ms, mfu 0.25%
+iter 1260: loss 3.5886, time 3457.01ms, mfu 0.24%
+iter 1270: loss 3.4915, time 3932.07ms, mfu 0.23%
+iter 1280: loss 3.4736, time 2972.29ms, mfu 0.22%
+iter 1290: loss 3.5353, time 888.63ms, mfu 0.25%
+iter 1300: loss 3.5263, time 969.66ms, mfu 0.28%
+iter 1310: loss 3.4404, time 1267.76ms, mfu 0.29%
+iter 1320: loss 3.5173, time 5148.03ms, mfu 0.27%
+iter 1330: loss 3.4299, time 5081.85ms, mfu 0.25%
+iter 1340: loss 3.4383, time 2796.92ms, mfu 0.25%
+iter 1350: loss 3.5435, time 1128.85ms, mfu 0.26%
+iter 1360: loss 3.3549, time 2179.18ms, mfu 0.26%
+iter 1370: loss 3.5079, time 5540.14ms, mfu 0.24%
+iter 1380: loss 3.4497, time 1028.45ms, mfu 0.27%
+iter 1390: loss 3.3764, time 7100.48ms, mfu 0.25%
+iter 1400: loss 3.5971, time 837.71ms, mfu 0.28%
+iter 1410: loss 3.5389, time 859.71ms, mfu 0.31%
+iter 1420: loss 3.4314, time 879.38ms, mfu 0.33%
+iter 1430: loss 3.5251, time 5078.35ms, mfu 0.31%
+iter 1440: loss 3.4815, time 9529.21ms, mfu 0.28%
+iter 1450: loss 3.4557, time 1736.23ms, mfu 0.28%
+iter 1460: loss 3.4743, time 4257.12ms, mfu 0.27%
+iter 1470: loss 3.5586, time 5041.56ms, mfu 0.25%
+iter 1480: loss 3.3154, time 9143.21ms, mfu 0.23%
+iter 1490: loss 3.4209, time 6541.24ms, mfu 0.22%
+step 1500: train loss 3.2607, val loss 3.8342
+saved snapshot to out-fomc-redacted-v2/ckpt_iter01500.pt
+saving best checkpoint to out-fomc-redacted-v2
+iter 1500: loss 3.3793, time 33500.86ms, mfu 0.20%
+iter 1510: loss 3.4536, time 987.77ms, mfu 0.23%
+iter 1520: loss 3.3945, time 1019.10ms, mfu 0.25%
+iter 1530: loss 3.4718, time 854.44ms, mfu 0.28%
+iter 1540: loss 3.4795, time 1054.48ms, mfu 0.30%
+iter 1550: loss 3.4285, time 1041.86ms, mfu 0.32%
+iter 1560: loss 3.2538, time 1749.54ms, mfu 0.31%
+iter 1570: loss 3.4064, time 2446.79ms, mfu 0.30%
+iter 1580: loss 3.4756, time 1476.19ms, mfu 0.31%
+iter 1590: loss 3.4063, time 3475.45ms, mfu 0.29%
+iter 1600: loss 3.4358, time 1024.12ms, mfu 0.31%
+iter 1610: loss 3.4304, time 1050.45ms, mfu 0.32%
+iter 1620: loss 3.3489, time 3177.59ms, mfu 0.31%
+iter 1630: loss 3.3441, time 978.85ms, mfu 0.33%
+iter 1640: loss 3.2983, time 3498.51ms, mfu 0.31%
+iter 1650: loss 3.3684, time 7906.99ms, mfu 0.28%
+iter 1660: loss 3.2943, time 4915.99ms, mfu 0.26%
+iter 1670: loss 3.3668, time 5537.32ms, mfu 0.25%
+iter 1680: loss 3.3416, time 1089.66ms, mfu 0.27%
+iter 1690: loss 3.3961, time 1081.98ms, mfu 0.29%
+iter 1700: loss 3.3636, time 1751.28ms, mfu 0.29%
+iter 1710: loss 3.2185, time 9177.37ms, mfu 0.26%
+iter 1720: loss 3.2868, time 849.88ms, mfu 0.29%
+iter 1730: loss 3.2275, time 1563.69ms, mfu 0.30%
+iter 1740: loss 3.2270, time 917.43ms, mfu 0.32%
+step 1750: train loss 3.1287, val loss 3.7921
+saved snapshot to out-fomc-redacted-v2/ckpt_iter01750.pt
+saving best checkpoint to out-fomc-redacted-v2
+iter 1750: loss 3.3614, time 29951.72ms, mfu 0.29%
+iter 1760: loss 3.2798, time 1090.62ms, mfu 0.31%
+iter 1770: loss 3.3075, time 1117.16ms, mfu 0.32%
+iter 1780: loss 3.4045, time 9665.59ms, mfu 0.29%
+iter 1790: loss 3.2494, time 1048.15ms, mfu 0.31%
+iter 1800: loss 3.1636, time 1225.76ms, mfu 0.32%
+iter 1810: loss 3.2591, time 1581.26ms, mfu 0.32%
+iter 1820: loss 3.3037, time 1939.07ms, mfu 0.31%
+iter 1830: loss 3.2324, time 4553.25ms, mfu 0.29%
+iter 1840: loss 3.3065, time 6884.48ms, mfu 0.27%
+iter 1850: loss 3.1968, time 6261.35ms, mfu 0.25%
+iter 1860: loss 3.3031, time 12991.36ms, mfu 0.23%
+iter 1870: loss 3.2808, time 5521.27ms, mfu 0.21%
+iter 1880: loss 3.2887, time 6413.01ms, mfu 0.20%
+iter 1890: loss 3.1442, time 6755.54ms, mfu 0.19%
+iter 1900: loss 3.2747, time 6261.76ms, mfu 0.18%
+iter 1910: loss 3.2630, time 3793.10ms, mfu 0.17%
+iter 1920: loss 3.2391, time 2723.35ms, mfu 0.17%
+iter 1930: loss 3.2361, time 6301.97ms, mfu 0.16%
+iter 1940: loss 3.2411, time 3481.31ms, mfu 0.16%
+iter 1950: loss 3.2320, time 1107.43ms, mfu 0.19%
+iter 1960: loss 3.0706, time 4984.91ms, mfu 0.18%
+iter 1970: loss 3.3076, time 8990.83ms, mfu 0.17%
+iter 1980: loss 3.2836, time 6250.27ms, mfu 0.16%
+iter 1990: loss 3.1760, time 1123.56ms, mfu 0.19%
+step 2000: train loss 3.0502, val loss 3.7383
+saved snapshot to out-fomc-redacted-v2/ckpt_iter02000.pt
+saving best checkpoint to out-fomc-redacted-v2
+iter 2000: loss 3.1758, time 28523.68ms, mfu 0.17%
+iter 2010: loss 3.1449, time 1111.25ms, mfu 0.20%
+iter 2020: loss 3.1826, time 7799.98ms, mfu 0.18%
+iter 2030: loss 3.3036, time 1029.88ms, mfu 0.21%
+iter 2040: loss 3.1031, time 976.94ms, mfu 0.24%
+iter 2050: loss 3.1890, time 884.76ms, mfu 0.27%
+iter 2060: loss 3.1880, time 1042.57ms, mfu 0.29%
+iter 2070: loss 3.2508, time 1678.62ms, mfu 0.29%
+iter 2080: loss 3.1860, time 919.69ms, mfu 0.32%
+iter 2090: loss 3.2863, time 3910.83ms, mfu 0.30%
+iter 2100: loss 3.2368, time 5203.14ms, mfu 0.28%
+iter 2110: loss 3.2623, time 3127.85ms, mfu 0.27%
+iter 2120: loss 3.1104, time 12383.78ms, mfu 0.24%
+iter 2130: loss 3.2152, time 4477.71ms, mfu 0.23%
+iter 2140: loss 3.2246, time 1012.29ms, mfu 0.25%
+iter 2150: loss 3.0724, time 3065.92ms, mfu 0.25%
+iter 2160: loss 3.3225, time 5745.14ms, mfu 0.23%
+iter 2170: loss 3.2074, time 1398.36ms, mfu 0.24%
+iter 2180: loss 3.1402, time 6135.68ms, mfu 0.23%
+iter 2190: loss 3.2292, time 1079.70ms, mfu 0.25%
+iter 2200: loss 3.2039, time 5034.75ms, mfu 0.23%
+iter 2210: loss 3.1135, time 1143.23ms, mfu 0.25%
+iter 2220: loss 3.2662, time 2126.54ms, mfu 0.25%
+iter 2230: loss 3.0900, time 7129.01ms, mfu 0.23%
+iter 2240: loss 3.1057, time 6538.01ms, mfu 0.22%
+step 2250: train loss 2.9386, val loss 3.7265
+saved snapshot to out-fomc-redacted-v2/ckpt_iter02250.pt
+saving best checkpoint to out-fomc-redacted-v2
+iter 2250: loss 2.9526, time 30764.21ms, mfu 0.20%
+iter 2260: loss 3.1712, time 1039.09ms, mfu 0.22%
+iter 2270: loss 3.2242, time 3308.48ms, mfu 0.22%
+iter 2280: loss 3.0851, time 2603.39ms, mfu 0.21%
+iter 2290: loss 3.0623, time 1100.02ms, mfu 0.24%
+iter 2300: loss 3.1271, time 1104.49ms, mfu 0.26%
+iter 2310: loss 3.0633, time 5173.55ms, mfu 0.24%
+iter 2320: loss 3.1178, time 5332.28ms, mfu 0.23%
+iter 2330: loss 3.1043, time 5862.44ms, mfu 0.21%
+iter 2340: loss 3.1640, time 1991.35ms, mfu 0.22%
+iter 2350: loss 3.2107, time 1021.22ms, mfu 0.24%
+iter 2360: loss 3.1804, time 1091.61ms, mfu 0.26%
+iter 2370: loss 3.0623, time 3364.98ms, mfu 0.25%
+iter 2380: loss 3.0523, time 2330.83ms, mfu 0.25%
+iter 2390: loss 3.1428, time 5513.65ms, mfu 0.23%
+iter 2400: loss 2.9624, time 5360.43ms, mfu 0.22%
+iter 2410: loss 3.0398, time 977.30ms, mfu 0.25%
+iter 2420: loss 3.2058, time 896.90ms, mfu 0.28%
+iter 2430: loss 3.1052, time 1551.95ms, mfu 0.28%
+iter 2440: loss 3.0573, time 1080.26ms, mfu 0.30%
+iter 2450: loss 3.1960, time 9988.16ms, mfu 0.27%
+iter 2460: loss 3.1052, time 1108.42ms, mfu 0.29%
+iter 2470: loss 3.0706, time 7011.63ms, mfu 0.27%
+iter 2480: loss 3.0227, time 1045.02ms, mfu 0.29%
+iter 2490: loss 3.0751, time 3953.35ms, mfu 0.27%
+step 2500: train loss 2.8633, val loss 3.6966
+saved snapshot to out-fomc-redacted-v2/ckpt_iter02500.pt
+saving best checkpoint to out-fomc-redacted-v2
+iter 2500: loss 2.9231, time 28102.89ms, mfu 0.25%
+iter 2510: loss 2.9275, time 6542.92ms, mfu 0.23%
+iter 2520: loss 3.0264, time 2166.98ms, mfu 0.23%
+iter 2530: loss 3.0113, time 1104.91ms, mfu 0.25%
+iter 2540: loss 3.1019, time 1030.52ms, mfu 0.27%
+iter 2550: loss 2.9495, time 4220.61ms, mfu 0.26%
+iter 2560: loss 3.0694, time 4494.80ms, mfu 0.24%
+iter 2570: loss 2.9836, time 4798.65ms, mfu 0.23%
+iter 2580: loss 2.9889, time 1785.79ms, mfu 0.23%
+iter 2590: loss 3.0336, time 881.14ms, mfu 0.27%
+iter 2600: loss 3.1003, time 1046.41ms, mfu 0.29%
+iter 2610: loss 3.0083, time 2146.85ms, mfu 0.28%
+iter 2620: loss 3.0033, time 1038.34ms, mfu 0.30%
+iter 2630: loss 2.9692, time 867.12ms, mfu 0.33%
+iter 2640: loss 3.0320, time 8198.22ms, mfu 0.30%
+iter 2650: loss 3.0794, time 3899.69ms, mfu 0.28%
+iter 2660: loss 2.9923, time 2139.48ms, mfu 0.28%
+iter 2670: loss 2.9521, time 2357.85ms, mfu 0.27%
+iter 2680: loss 3.0560, time 2865.84ms, mfu 0.26%
+iter 2690: loss 3.0524, time 1031.20ms, mfu 0.28%
+iter 2700: loss 3.0869, time 1037.70ms, mfu 0.30%
+iter 2710: loss 3.0503, time 948.82ms, mfu 0.32%
+iter 2720: loss 2.8914, time 1080.59ms, mfu 0.34%
+iter 2730: loss 2.9597, time 2067.19ms, mfu 0.33%
+iter 2740: loss 2.8944, time 4534.40ms, mfu 0.30%
+step 2750: train loss 2.7865, val loss 3.6955
+saved snapshot to out-fomc-redacted-v2/ckpt_iter02750.pt
+saving best checkpoint to out-fomc-redacted-v2
+iter 2750: loss 3.1316, time 29861.47ms, mfu 0.27%
+iter 2760: loss 3.0604, time 889.14ms, mfu 0.30%
+iter 2770: loss 3.0144, time 2569.18ms, mfu 0.29%
+iter 2780: loss 2.9184, time 2034.92ms, mfu 0.29%
+iter 2790: loss 2.9192, time 3410.97ms, mfu 0.27%
+iter 2800: loss 2.9133, time 2387.09ms, mfu 0.27%
+iter 2810: loss 3.0665, time 2473.26ms, mfu 0.26%
+iter 2820: loss 2.8249, time 4340.58ms, mfu 0.24%
+iter 2830: loss 2.8792, time 1708.93ms, mfu 0.25%
+iter 2840: loss 3.0278, time 856.14ms, mfu 0.28%
+iter 2850: loss 3.0768, time 2444.44ms, mfu 0.27%
+iter 2860: loss 3.0441, time 1798.30ms, mfu 0.27%
+iter 2870: loss 3.1662, time 867.84ms, mfu 0.30%
+iter 2880: loss 2.9159, time 3775.36ms, mfu 0.28%
+iter 2890: loss 2.9511, time 4629.42ms, mfu 0.27%
+iter 2900: loss 2.9879, time 960.39ms, mfu 0.29%
+iter 2910: loss 3.0246, time 2830.57ms, mfu 0.28%
+iter 2920: loss 2.9766, time 949.79ms, mfu 0.30%
+iter 2930: loss 2.8883, time 1033.71ms, mfu 0.32%
+iter 2940: loss 2.9286, time 3568.22ms, mfu 0.30%
+iter 2950: loss 2.9235, time 5591.36ms, mfu 0.28%
+iter 2960: loss 2.9615, time 4114.55ms, mfu 0.26%
+iter 2970: loss 3.0173, time 3885.20ms, mfu 0.25%
+iter 2980: loss 2.8686, time 2675.12ms, mfu 0.24%
+iter 2990: loss 2.9809, time 4980.14ms, mfu 0.23%
+step 3000: train loss 2.7040, val loss 3.6616
+saved snapshot to out-fomc-redacted-v2/ckpt_iter03000.pt
+saving best checkpoint to out-fomc-redacted-v2
+iter 3000: loss 2.8191, time 32296.73ms, mfu 0.21%
+iter 3010: loss 2.9954, time 2490.45ms, mfu 0.21%
+iter 3020: loss 2.9083, time 4731.42ms, mfu 0.20%
+iter 3030: loss 2.9038, time 7931.32ms, mfu 0.18%
+iter 3040: loss 2.8548, time 2052.36ms, mfu 0.19%
+iter 3050: loss 2.9480, time 3652.73ms, mfu 0.18%
+iter 3060: loss 2.8826, time 1112.52ms, mfu 0.21%
+iter 3070: loss 2.8927, time 859.33ms, mfu 0.25%
+iter 3080: loss 2.8005, time 7078.89ms, mfu 0.23%
+iter 3090: loss 2.9386, time 1104.85ms, mfu 0.25%
+iter 3100: loss 2.9410, time 1019.79ms, mfu 0.27%
+iter 3110: loss 2.9099, time 1030.45ms, mfu 0.29%
+iter 3120: loss 2.8731, time 11139.04ms, mfu 0.27%
+iter 3130: loss 2.8484, time 3270.75ms, mfu 0.26%
+iter 3140: loss 2.8826, time 2070.77ms, mfu 0.25%
+iter 3150: loss 2.9501, time 851.71ms, mfu 0.29%
+iter 3160: loss 2.9057, time 1549.69ms, mfu 0.29%
+iter 3170: loss 2.7881, time 1626.75ms, mfu 0.29%
+iter 3180: loss 2.8840, time 1047.00ms, mfu 0.31%
+iter 3190: loss 2.9027, time 1252.91ms, mfu 0.32%
+iter 3200: loss 2.8649, time 2513.41ms, mfu 0.30%
+iter 3210: loss 2.7948, time 4227.29ms, mfu 0.29%
+iter 3220: loss 2.9046, time 8067.42ms, mfu 0.26%
+iter 3230: loss 2.8457, time 3637.07ms, mfu 0.25%
+iter 3240: loss 2.8184, time 3541.00ms, mfu 0.24%
+step 3250: train loss 2.6604, val loss 3.6736
+saved snapshot to out-fomc-redacted-v2/ckpt_iter03250.pt
+iter 3250: loss 2.9026, time 27852.24ms, mfu 0.22%
+iter 3260: loss 2.9356, time 876.43ms, mfu 0.25%
+iter 3270: loss 2.8543, time 1026.47ms, mfu 0.27%
+iter 3280: loss 2.9478, time 3301.48ms, mfu 0.26%
+iter 3290: loss 2.8097, time 4658.63ms, mfu 0.25%
+iter 3300: loss 2.8630, time 2131.98ms, mfu 0.24%
+iter 3310: loss 2.8810, time 2013.82ms, mfu 0.24%
+iter 3320: loss 2.7928, time 1069.09ms, mfu 0.27%
+iter 3330: loss 2.8828, time 1142.33ms, mfu 0.28%
+iter 3340: loss 2.9047, time 972.73ms, mfu 0.30%
+iter 3350: loss 2.9733, time 993.17ms, mfu 0.32%
+iter 3360: loss 2.8418, time 1059.44ms, mfu 0.34%
+iter 3370: loss 2.9118, time 851.29ms, mfu 0.36%
+iter 3380: loss 2.9118, time 1223.29ms, mfu 0.36%
+iter 3390: loss 2.8209, time 2501.20ms, mfu 0.35%
+iter 3400: loss 2.8721, time 2985.78ms, mfu 0.33%
+iter 3410: loss 2.8105, time 5398.92ms, mfu 0.31%
+iter 3420: loss 2.9277, time 7396.17ms, mfu 0.28%
+iter 3430: loss 2.8032, time 3374.53ms, mfu 0.27%
+iter 3440: loss 2.7338, time 2462.53ms, mfu 0.26%
+iter 3450: loss 2.8728, time 1902.16ms, mfu 0.26%
+iter 3460: loss 2.9507, time 1156.08ms, mfu 0.28%
+iter 3470: loss 2.7904, time 964.97ms, mfu 0.30%
+iter 3480: loss 2.8050, time 5519.61ms, mfu 0.28%
+iter 3490: loss 2.8084, time 3489.86ms, mfu 0.27%
+step 3500: train loss 2.6056, val loss 3.6877
+saved snapshot to out-fomc-redacted-v2/ckpt_iter03500.pt
+iter 3500: loss 2.8344, time 30563.72ms, mfu 0.24%
+iter 3510: loss 2.8984, time 1037.53ms, mfu 0.26%
+iter 3520: loss 2.7835, time 1068.78ms, mfu 0.28%
+iter 3530: loss 2.8438, time 1068.88ms, mfu 0.30%
+iter 3540: loss 2.8719, time 1864.43ms, mfu 0.30%
+iter 3550: loss 2.7125, time 3401.02ms, mfu 0.28%
+iter 3560: loss 2.8669, time 4295.03ms, mfu 0.26%
+iter 3570: loss 2.9096, time 4654.56ms, mfu 0.25%
+iter 3580: loss 2.8484, time 3403.69ms, mfu 0.24%
+iter 3590: loss 2.7897, time 11286.75ms, mfu 0.22%
+iter 3600: loss 2.9351, time 13870.05ms, mfu 0.20%
+iter 3610: loss 2.7245, time 4819.98ms, mfu 0.19%
+iter 3620: loss 2.7815, time 2125.80ms, mfu 0.19%
+iter 3630: loss 2.7516, time 3526.55ms, mfu 0.19%
+iter 3640: loss 2.8008, time 967.37ms, mfu 0.22%
+iter 3650: loss 2.7909, time 1064.26ms, mfu 0.24%
+iter 3660: loss 2.8402, time 2031.47ms, mfu 0.24%
+iter 3670: loss 2.7561, time 1062.64ms, mfu 0.27%
+iter 3680: loss 2.8146, time 857.19ms, mfu 0.30%
+iter 3690: loss 2.7887, time 1749.44ms, mfu 0.30%
+iter 3700: loss 2.8387, time 1039.54ms, mfu 0.31%
+iter 3710: loss 2.8658, time 1085.58ms, mfu 0.33%
+iter 3720: loss 2.7214, time 1006.20ms, mfu 0.34%
+iter 3730: loss 2.7127, time 978.17ms, mfu 0.36%
+iter 3740: loss 2.7628, time 3552.00ms, mfu 0.34%
+step 3750: train loss 2.5605, val loss 3.6685
+saved snapshot to out-fomc-redacted-v2/ckpt_iter03750.pt
+iter 3750: loss 2.6411, time 29978.08ms, mfu 0.30%
+iter 3760: loss 2.8015, time 2835.15ms, mfu 0.29%
+iter 3770: loss 2.7796, time 998.73ms, mfu 0.31%
+iter 3780: loss 2.7623, time 1063.75ms, mfu 0.33%
+iter 3790: loss 2.8439, time 914.70ms, mfu 0.35%
+iter 3800: loss 2.7174, time 1202.62ms, mfu 0.35%
+iter 3810: loss 2.8543, time 1773.08ms, mfu 0.35%
+iter 3820: loss 2.8087, time 1031.71ms, mfu 0.36%
+iter 3830: loss 2.8587, time 2069.68ms, mfu 0.35%
+iter 3840: loss 2.6690, time 1630.72ms, mfu 0.34%
+iter 3850: loss 2.7545, time 5844.27ms, mfu 0.32%
+iter 3860: loss 2.8430, time 3897.96ms, mfu 0.30%
+iter 3870: loss 2.7845, time 3147.39ms, mfu 0.28%
+iter 3880: loss 2.8007, time 7921.79ms, mfu 0.26%
+iter 3890: loss 2.7400, time 3173.95ms, mfu 0.25%
+iter 3900: loss 2.8022, time 1088.81ms, mfu 0.27%
+iter 3910: loss 2.7228, time 860.16ms, mfu 0.30%
+iter 3920: loss 2.6461, time 901.23ms, mfu 0.32%
+iter 3930: loss 2.8000, time 993.58ms, mfu 0.34%
+iter 3940: loss 2.7966, time 1142.29ms, mfu 0.35%
+iter 3950: loss 2.7153, time 9219.37ms, mfu 0.32%
+iter 3960: loss 2.7864, time 1591.69ms, mfu 0.32%
+iter 3970: loss 2.7484, time 2244.62ms, mfu 0.31%
+iter 3980: loss 2.7882, time 1941.13ms, mfu 0.30%
+iter 3990: loss 2.8296, time 1094.34ms, mfu 0.32%
+step 4000: train loss 2.5079, val loss 3.6566
+saved snapshot to out-fomc-redacted-v2/ckpt_iter04000.pt
+saving best checkpoint to out-fomc-redacted-v2
+iter 4000: loss 2.7407, time 27949.95ms, mfu 0.29%
+iter 4010: loss 2.7759, time 2095.66ms, mfu 0.28%
+iter 4020: loss 2.7371, time 1759.14ms, mfu 0.28%
+iter 4030: loss 2.6937, time 6008.94ms, mfu 0.26%
+iter 4040: loss 2.8823, time 6329.86ms, mfu 0.24%
+iter 4050: loss 2.6677, time 4750.78ms, mfu 0.23%
+iter 4060: loss 2.7757, time 1412.45ms, mfu 0.24%
+iter 4070: loss 2.8525, time 4139.98ms, mfu 0.23%
+iter 4080: loss 2.7103, time 2410.56ms, mfu 0.23%
+iter 4090: loss 2.7354, time 3145.95ms, mfu 0.22%
+iter 4100: loss 2.8255, time 1003.72ms, mfu 0.25%
+iter 4110: loss 2.6430, time 1039.11ms, mfu 0.27%
+iter 4120: loss 2.7271, time 3363.10ms, mfu 0.26%
+iter 4130: loss 2.7378, time 973.56ms, mfu 0.28%
+iter 4140: loss 2.8369, time 5068.10ms, mfu 0.26%
+iter 4150: loss 2.8175, time 2233.13ms, mfu 0.26%
+iter 4160: loss 2.7677, time 862.98ms, mfu 0.29%
+iter 4170: loss 2.7719, time 912.53ms, mfu 0.31%
+iter 4180: loss 2.7611, time 1286.77ms, mfu 0.32%
+iter 4190: loss 2.6367, time 2721.03ms, mfu 0.31%
+iter 4200: loss 2.6754, time 9071.44ms, mfu 0.28%
+iter 4210: loss 2.7327, time 1030.75ms, mfu 0.30%
+iter 4220: loss 2.6791, time 2617.41ms, mfu 0.29%
+iter 4230: loss 2.7151, time 2123.87ms, mfu 0.28%
+iter 4240: loss 2.7030, time 3636.68ms, mfu 0.27%
+step 4250: train loss 2.4836, val loss 3.6960
+saved snapshot to out-fomc-redacted-v2/ckpt_iter04250.pt
+iter 4250: loss 2.8630, time 28306.78ms, mfu 0.24%
+iter 4260: loss 2.7490, time 1361.08ms, mfu 0.26%
+iter 4270: loss 2.7007, time 1064.75ms, mfu 0.28%
+iter 4280: loss 2.6161, time 1587.77ms, mfu 0.28%
+iter 4290: loss 2.7414, time 2581.15ms, mfu 0.27%
+iter 4300: loss 2.5598, time 867.07ms, mfu 0.30%
+iter 4310: loss 2.8120, time 1998.93ms, mfu 0.29%
+iter 4320: loss 2.6590, time 6639.62ms, mfu 0.27%
+iter 4330: loss 2.7112, time 1332.40ms, mfu 0.28%
+iter 4340: loss 2.7935, time 4391.02ms, mfu 0.26%
+iter 4350: loss 2.7042, time 1780.76ms, mfu 0.27%
+iter 4360: loss 2.7360, time 863.07ms, mfu 0.30%
+iter 4370: loss 2.7130, time 1421.35ms, mfu 0.30%
+iter 4380: loss 2.7312, time 3443.28ms, mfu 0.29%
+iter 4390: loss 2.7961, time 1015.01ms, mfu 0.30%
+iter 4400: loss 2.7672, time 990.29ms, mfu 0.32%
+iter 4410: loss 2.6989, time 1210.64ms, mfu 0.33%
+iter 4420: loss 2.6236, time 891.40ms, mfu 0.35%
+iter 4430: loss 2.6982, time 3760.95ms, mfu 0.33%
+iter 4440: loss 2.6977, time 1149.50ms, mfu 0.34%
+iter 4450: loss 2.7700, time 8238.87ms, mfu 0.31%
+iter 4460: loss 2.8762, time 6074.38ms, mfu 0.29%
+iter 4470: loss 2.6253, time 959.34ms, mfu 0.31%
+iter 4480: loss 2.7178, time 1727.21ms, mfu 0.31%
+iter 4490: loss 2.7856, time 3361.80ms, mfu 0.29%
+step 4500: train loss 2.4553, val loss 3.6423
+saved snapshot to out-fomc-redacted-v2/ckpt_iter04500.pt
+saving best checkpoint to out-fomc-redacted-v2
+iter 4500: loss 2.7106, time 32155.99ms, mfu 0.26%
+iter 4510: loss 2.7344, time 2257.88ms, mfu 0.26%
+iter 4520: loss 2.7101, time 1094.50ms, mfu 0.28%
+iter 4530: loss 2.7817, time 858.18ms, mfu 0.31%
+iter 4540: loss 2.7457, time 885.43ms, mfu 0.33%
+iter 4550: loss 2.7251, time 904.86ms, mfu 0.35%
+iter 4560: loss 2.7114, time 867.99ms, mfu 0.37%
+iter 4570: loss 2.7329, time 1203.67ms, mfu 0.38%
+iter 4580: loss 2.8094, time 2686.38ms, mfu 0.36%
+iter 4590: loss 2.7871, time 1009.49ms, mfu 0.37%
+iter 4600: loss 2.6889, time 2244.11ms, mfu 0.36%
+iter 4610: loss 2.6912, time 891.84ms, mfu 0.38%
+iter 4620: loss 2.7676, time 1103.32ms, mfu 0.38%
+iter 4630: loss 2.7866, time 5856.84ms, mfu 0.35%
+iter 4640: loss 2.7504, time 1064.57ms, mfu 0.36%
+iter 4650: loss 2.5603, time 5204.15ms, mfu 0.34%
+iter 4660: loss 2.7368, time 2414.34ms, mfu 0.32%
+iter 4670: loss 2.6967, time 4479.88ms, mfu 0.30%
+iter 4680: loss 2.7139, time 999.41ms, mfu 0.32%
+iter 4690: loss 2.6999, time 1008.01ms, mfu 0.34%
+iter 4700: loss 2.6545, time 1186.09ms, mfu 0.34%
+iter 4710: loss 2.7815, time 1017.69ms, mfu 0.36%
+iter 4720: loss 2.6681, time 4313.73ms, mfu 0.33%
+iter 4730: loss 2.6556, time 8638.91ms, mfu 0.31%
+iter 4740: loss 2.6595, time 1122.27ms, mfu 0.32%
+step 4750: train loss 2.4217, val loss 3.6503
+saved snapshot to out-fomc-redacted-v2/ckpt_iter04750.pt
+iter 4750: loss 2.6678, time 33089.87ms, mfu 0.29%
+iter 4760: loss 2.7432, time 9531.15ms, mfu 0.27%
+iter 4770: loss 2.6522, time 10315.75ms, mfu 0.24%
+iter 4780: loss 2.6207, time 1529.74ms, mfu 0.25%
+iter 4790: loss 2.6713, time 3051.32ms, mfu 0.24%
+iter 4800: loss 2.8071, time 2845.71ms, mfu 0.24%
+iter 4810: loss 2.6836, time 8109.63ms, mfu 0.22%
+iter 4820: loss 2.7372, time 4254.98ms, mfu 0.21%
+iter 4830: loss 2.7511, time 3458.72ms, mfu 0.20%
+iter 4840: loss 2.6604, time 1417.80ms, mfu 0.22%
+iter 4850: loss 2.7302, time 6331.34ms, mfu 0.20%
+iter 4860: loss 2.6270, time 8644.69ms, mfu 0.19%
+iter 4870: loss 2.7038, time 4487.75ms, mfu 0.18%
+iter 4880: loss 2.6421, time 2722.44ms, mfu 0.18%
+iter 4890: loss 2.7121, time 1134.19ms, mfu 0.20%
+iter 4900: loss 2.5731, time 1043.86ms, mfu 0.23%
+iter 4910: loss 2.6451, time 1020.16ms, mfu 0.26%
+iter 4920: loss 2.6695, time 4074.52ms, mfu 0.24%
+iter 4930: loss 2.6595, time 1571.46ms, mfu 0.25%
+iter 4940: loss 2.6295, time 1137.43ms, mfu 0.27%
+iter 4950: loss 2.7340, time 3878.64ms, mfu 0.25%
+iter 4960: loss 2.6803, time 2789.74ms, mfu 0.25%
+iter 4970: loss 2.5420, time 3675.13ms, mfu 0.23%
+iter 4980: loss 2.6560, time 3894.50ms, mfu 0.22%
+iter 4990: loss 2.6411, time 2410.50ms, mfu 0.22%
+step 5000: train loss 2.4166, val loss 3.6477
+saved snapshot to out-fomc-redacted-v2/ckpt_iter05000.pt
+iter 5000: loss 2.6478, time 27611.87ms, mfu 0.20%

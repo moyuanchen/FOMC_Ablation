@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+# Large data not worth committing — download/generate from source
+outputs/corpus/raw_pdf/
+outputs/tokens/
+
+# Checkpoints — too large for plain git (GitHub 100 MB/file limit).
+# Reproduce them with `python -m ablate_lm.run train` (~5h on MPS), or
+# host them out-of-band (HF Hub, release asset, S3, etc.) and document.
+outputs/models/**/ckpt*.pt
+
+# Local virtual envs
+.venv/
+venv/

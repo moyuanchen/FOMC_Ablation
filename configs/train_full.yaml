@@ -1,0 +1,36 @@
+# Model A — trained on the full corpus.
+# Same architecture and seed as Model B; only the training data differs.
+
+# logging / eval
+eval_interval: 250
+eval_iters: 50
+log_interval: 10
+always_save_checkpoint: false
+wandb_log: false
+
+# data
+gradient_accumulation_steps: 1
+batch_size: 32
+block_size: 256
+
+# model — nanoGPT defaults, ~30M params with GPT-2 BPE
+n_layer: 6
+n_head: 6
+n_embd: 384
+dropout: 0.2
+bias: false
+
+# optimizer
+learning_rate: 6.0e-4
+max_iters: 5000
+lr_decay_iters: 5000
+min_lr: 6.0e-5
+warmup_iters: 100
+beta2: 0.99
+weight_decay: 1.0e-1
+grad_clip: 1.0
+
+# Apple Silicon
+device: mps
+compile: false
+dtype: float32
