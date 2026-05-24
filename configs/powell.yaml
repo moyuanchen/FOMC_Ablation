@@ -1,0 +1,18 @@
+# Redaction target: Jerome Powell, FOMC Chair 2018-02 onward.
+#
+# Pass 1 — drop speaker turns whose prefix matches any of `speaker_patterns`
+# (the regex below is anchored at line start and followed by `\.\s`).
+#
+# Pass 2 — replace remaining name mentions, IN ORDER. Put longer / more specific
+# patterns first so they win over the bare-surname fallback.
+
+speaker_patterns:
+  - "CHAIR(?:MAN)?\\s+POWELL"
+  - "MR\\.\\s+POWELL"
+
+name_patterns:
+  - "Jerome H\\.\\s*Powell"
+  - "Chairman Powell"
+  - "Chair Powell"
+  - "Mr\\.\\s+Powell"
+  - "\\bPowell\\b"
